@@ -40,7 +40,16 @@ End-to-end test on-chain (1 Dec 2026, all from the `tavern` key, Onyx):
 | SubmitProof 0 | `oPO/FeLqAMNSdrPYBKnfuk/5NNthpSkgNIaFDWNkXRM=` | proof recorded |
 | Approve 0 | `d5nrAzULMLUGqQWYvRn1rOIByZkspwkiP1J0e+k6FkQ=` | 1,000,000 ugnot paid to claimant |
 | PostTask #1 (0.5 GNOT reward) | `csYW8y6CetjSO2mGowHkrDRXe7jysXjMVfKVILidmJw=` | 500,000 ugnot escrowed |
-| CancelTask 1 | _(hash being located — tx committed, see BUILD.md)_ | 500,000 ugnot refunded |
+| CancelTask 1 | `MtkuavGetZAoPuZz924PjN8LMo4QqJ7NOuCQzXjVog4=` | 500,000 ugnot refunded |
+
+Hex forms (SHA-256 of the raw tx) and block heights, recovered from a
+block scan 1 Dec 2026: PostTask #0 `2C5B8FD3CF7633D5836B8A39D40768D76E2CF66A011D447316AF83EAA6F51B74`
+(height 1545749), ClaimTask `DFD537B2D22ADC7EE3D523725511C65975CCB03573878810608AEECD0BD94B88`,
+SubmitProof `A0F3BF15E2EA00C35276B3D804A9DFBA4FF934DB61A529203486850D63645D13`
+(height 1545753), Approve `7799EB03350B30B506A90598BD19F5ACE201C9992CA709223F52747BE93A1644`,
+PostTask #1 `72C616F32E827AD8D23B6986A301E4AC34577BB8F2B178CC55F29520B89D989C`,
+CancelTask `32D92E6AF19EB590283EE673F76E0F8CDF0B328E10A89ECD3AE090CD78D5A20E`
+(height 1545763).
 
 Verified after the run: task #0 `[done]` with proof, task #1
 `[cancelled]`, `EscrowBalance()` = 0, `TaskCount()` = 2, deployer balance

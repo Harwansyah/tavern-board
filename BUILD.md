@@ -35,9 +35,15 @@ escrow — the core Gno value prop.
       (realm address g1fjt382lf4q000fs9gaxszceh4kry2ym259fj3c).
       Deploy cost: 21,000,000 ugnot gas fee (overpaid — gas used
       ~17.2M at 1 ugnot/1000 gas) + 1,547,200 ugnot storage deposit.
-      Deploy tx hash: being located via block scan (the broadcast
-      returned "Tx already exists in cache" because the proxy retried
-      the broadcast POST; the first copy committed — see note below).
+      Deploy tx hash: NOT recoverable from the public RPC — four
+      attempts (block scans of heights 1545685–1545782, `blockchain`
+      metas, `tx_search`) all failed: reachable blocks in the deploy
+      window (1545685–1545715) are all 0-tx, the tx sits in a block
+      the public RPC will not serve, and `tx_search` is not exposed.
+      Deployment itself is proven (realm renders live via qrender,
+      deployer seq advanced 0→1). The broadcast printed "Tx already
+      exists in cache" because the proxy retried the broadcast POST;
+      the first copy committed — see note below.
 - [x] **Namespace: `r/harwansyah` NOT obtainable on Onyx.** The deploy
       dry run failed with "not authorized to deploy packages to
       namespace `harwansyah`"; `r/sys/names.IsAuthorizedAddressForNamespace`
@@ -57,8 +63,16 @@ escrow — the core Gno value prop.
       Proof `oPO/FeLqAMNSdrPYBKnfuk/5NNthpSkgNIaFDWNkXRM=`,
       Approve `d5nrAzULMLUGqQWYvRn1rOIByZkspwkiP1J0e+k6FkQ=`,
       Post#1 `csYW8y6CetjSO2mGowHkrDRXe7jysXjMVfKVILidmJw=`,
-      Cancel#1 committed (hash being located — same proxy-retry
-      "already exists in cache" display; state verified cancelled).
+      Cancel#1 `MtkuavGetZAoPuZz924PjN8LMo4QqJ7NOuCQzXjVog4=`
+      (hex `32D92E6AF19EB590283EE673F76E0F8CDF0B328E10A89ECD3AE090CD78D5A20E`,
+      height 1545763 — recovered from a block scan; the gnokey
+      output showed the proxy-retry "already exists in cache" display
+      instead of the hash). Hex forms of the other five:
+      Post#0 `2C5B8FD3CF7633D5836B8A39D40768D76E2CF66A011D447316AF83EAA6F51B74`
+      (height 1545749), Claim `DFD537B2D22ADC7EE3D523725511C65975CCB03573878810608AEECD0BD94B88`,
+      Proof `A0F3BF15E2EA00C35276B3D804A9DFBA4FF934DB61A529203486850D63645D13`
+      (height 1545753), Approve `7799EB03350B30B506A90598BD19F5ACE201C9992CA709223F52747BE93A1644`,
+      Post#1 `72C616F32E827AD8D23B6986A301E4AC34577BB8F2B178CC55F29520B89D989C`.
       Deployer balance after e2e: 77,168,200 ugnot, seq 7.
 - [x] **RPC proxy hardened (v2):** retries transient upstream failures
       and always answers instead of dropping the connection; broadcast
