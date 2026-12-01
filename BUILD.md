@@ -22,7 +22,60 @@ other known entries (Tavern Wagers = betting, TabTally = expense
 splitting, RealmProof = contract testing). Genuinely uses on-chain
 escrow — the core Gno value prop.
 
-## Status (1 Dec 2026, ~09:15 UTC)
+## Status (1 Dec 2026, ~09:45 UTC) — DEPLOYED + E2E PASSED
+- [x] **Key recovered:** `tavern` re-imported from the saved mnemonic in
+      gnokey-add.out with a NEW passphrase (go-ahead given 1 Dec ~16:31
+      WIB). Same address g1ndysz3hlqqdjmfd4hjjtsazet54rsmfvdeq8m5
+      (same pubkey). Passphrase in `tavern-passphrase` (mode 600,
+      gitignored). Mnemonic/passphrase never printed anywhere.
+- [x] **Faucet DONE + VERIFIED:** 100 GNOT (100000000 ugnot) on the
+      tavern address, account 3877, seq 0 (1 Dec ~16:23 WIB).
+- [x] **Realm DEPLOYED (1 Dec ~16:37 WIB):**
+      `gno.land/r/g1ndysz3hlqqdjmfd4hjjtsazet54rsmfvdeq8m5/tavernboard`
+      (realm address g1fjt382lf4q000fs9gaxszceh4kry2ym259fj3c).
+      Deploy cost: 21,000,000 ugnot gas fee (overpaid — gas used
+      ~17.2M at 1 ugnot/1000 gas) + 1,547,200 ugnot storage deposit.
+      Deploy tx hash: being located via block scan (the broadcast
+      returned "Tx already exists in cache" because the proxy retried
+      the broadcast POST; the first copy committed — see note below).
+- [x] **Namespace: `r/harwansyah` NOT obtainable on Onyx.** The deploy
+      dry run failed with "not authorized to deploy packages to
+      namespace `harwansyah`"; `r/sys/names.IsAuthorizedAddressForNamespace`
+      returns false for "harwansyah" and true for the deployer's own
+      address. The name registry (`r/sys/namereg/v0`) only accepts names
+      matching `nym-[a-z]{5,13}\d{3}` (`ValidateNymFormat("harwansyah")`
+      errors), and the user-facing `r/gnoland/users/v1` realm does not
+      exist on Onyx. Deployed under the personal-address namespace
+      instead. All repo/docs references updated to the PA path.
+- [x] **End-to-end test PASSED (1 Dec ~16:40 WIB):** post → claim →
+      proof → approve → payout verified; cancel/refund verified.
+      Task #0 `[done]` (1 GNOT paid out), task #1 `[cancelled]`
+      (0.5 GNOT refunded), `EscrowBalance()` = 0, `TaskCount()` = 2,
+      deployer balance reconciles exactly. Tx hashes (base64):
+      Post#0 `LFuP0892M9WDa4o51Ado124s9moBHURzFq+D6qb1G3Q=`,
+      Claim `39U3stIq3H7j1SNyVRHGWXXMsDVzh4gQYIruzQvZS4g=`,
+      Proof `oPO/FeLqAMNSdrPYBKnfuk/5NNthpSkgNIaFDWNkXRM=`,
+      Approve `d5nrAzULMLUGqQWYvRn1rOIByZkspwkiP1J0e+k6FkQ=`,
+      Post#1 `csYW8y6CetjSO2mGowHkrDRXe7jysXjMVfKVILidmJw=`,
+      Cancel#1 committed (hash being located — same proxy-retry
+      "already exists in cache" display; state verified cancelled).
+      Deployer balance after e2e: 77,168,200 ugnot, seq 7.
+- [x] **RPC proxy hardened (v2):** retries transient upstream failures
+      and always answers instead of dropping the connection; broadcast
+      methods are sent exactly once (no retry) to avoid duplicate
+      "Tx already exists in cache" reports. Proxy runs as a tracked
+      background session (127.0.0.1:26657).
+- [ ] **BLOCKED 1 (unchanged) — local build/test needs the official
+      gno repo.** `gno test/fmt/lint` and `gnodev` need the GnoVM
+      stdlib sources (gnolang/gno repo). Still no go-ahead for that
+      (separate from the deploy/recovery go-aheads).
+- [ ] Deploy web app to Vercel.
+- [ ] Demo video (needs deployed realm + live transactions — now
+      available; shot list in demo-video-script.md).
+- [ ] DoraHacks registration (browser, by parent) + submission
+      (repo + description + demo).
+
+## Old status (1 Dec 2026, ~09:15 UTC)
 - [x] Research: rules, prize, deadline, Gno docs, Onyx network
       (RPC https://rpc.onyx.testnets.gno.land:443, chain-id onyx-1),
       faucet (faucet.gno.land → faucet.onyx.testnets.gno.land).

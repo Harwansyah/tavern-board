@@ -7,7 +7,7 @@
 // unclaimed task and get the reward refunded. The realm itself holds the
 // money; the rules are the code.
 //
-// Deployed on the Onyx testnet as gno.land/r/harwansyah/tavernboard.
+// Deployed on the Onyx testnet as gno.land/r/g1ndysz3hlqqdjmfd4hjjtsazet54rsmfvdeq8m5/tavernboard.
 package tavernboard
 
 import (
@@ -266,11 +266,11 @@ func Render(_ string) string {
 	b.WriteString("## How to play (with gnokey, on the Onyx testnet)\n\n")
 	b.WriteString("```\n")
 	b.WriteString("# Post a task with a 1 GNOT reward (sends 1000000 ugnot with the call)\n")
-	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/harwansyah/tavernboard\" -func PostTask -args \"Fix the tavern sign\" -args \"Repaint the wooden sign by the door\" -args 1000000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 3000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <yourkey>\n\n")
+	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/g1ndysz3hlqqdjmfd4hjjtsazet54rsmfvdeq8m5/tavernboard\" -func PostTask -args \"Fix the tavern sign\" -args \"Repaint the wooden sign by the door\" -args 1000000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 3000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <yourkey>\n\n")
 	b.WriteString("# Claim task #0, submit proof, approve (poster), cancel (poster, open tasks only)\n")
-	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/harwansyah/tavernboard\" -func ClaimTask -args 0 ...\n")
-	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/harwansyah/tavernboard\" -func SubmitProof -args 0 -args \"https://example.com/proof\" ...\n")
-	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/harwansyah/tavernboard\" -func Approve -args 0 ...\n")
+	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/g1ndysz3hlqqdjmfd4hjjtsazet54rsmfvdeq8m5/tavernboard\" -func ClaimTask -args 0 ...\n")
+	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/g1ndysz3hlqqdjmfd4hjjtsazet54rsmfvdeq8m5/tavernboard\" -func SubmitProof -args 0 -args \"https://example.com/proof\" ...\n")
+	b.WriteString("gnokey maketx call -pkgpath \"gno.land/r/g1ndysz3hlqqdjmfd4hjjtsazet54rsmfvdeq8m5/tavernboard\" -func Approve -args 0 ...\n")
 	b.WriteString("```\n\n")
 	b.WriteString("## Tasks\n\n")
 	if len(tasks) == 0 {

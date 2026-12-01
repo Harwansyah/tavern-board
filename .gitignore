@@ -1,2 +1,7 @@
 gnokey-add.out
 rpc-proxy.log
+tavern-passphrase
+recover.out
+e2e.log
+e2e.sh
+recover-key.sh
